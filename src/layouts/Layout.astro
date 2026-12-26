@@ -1,9 +1,12 @@
 ---
 interface Props {
-    title: string;
-    description?: string;
+  title: string;
+  description?: string;
 }
-const { title, description = "A Discord community and Minecraft server for social deduction, survival challenges and brand-new game formats." } = Astro.props;
+const {
+  title,
+  description = "A Discord community and Minecraft server for social deduction, survival challenges and brand-new game formats.",
+} = Astro.props;
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -11,33 +14,44 @@ import Footer from "../components/Footer.astro";
 
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
-        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-        <meta name="generator" content={Astro.generator} />
-        <meta name="description" content={description} />
-        <meta property="og:site_name" content="Suffer Island" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-        <meta property="og:image" content={new URL("/images/preview.jpg", Astro.site)} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="The Suffer Island town square at sunset in Minecraft" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@SufferIsland" />
-        <meta name="theme-color" content="#7fd1cc" />
-        <title>{title === "Suffer Island" ? title : `${title} | Suffer Island`}</title>
-    </head>
-    <body>
-        <Header />
-        <slot name="hero" />
-        <main class="container">
-            <slot />
-        </main>
-        <Footer />
-    </body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/images/favicon-32x32.png"
+    />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content="Suffer Island" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta
+      property="og:image"
+      content={new URL("/images/preview.jpg", Astro.site)}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Suffer Island town square at sunset in Minecraft"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@SufferIsland" />
+    <meta name="theme-color" content="#7fd1cc" />
+    <title>{title === "Suffer Island" ? title : `${title} | Suffer Island`}</title>
+  </head>
+  <body>
+    <Header />
+    <slot name="hero" />
+    <main class="container">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>

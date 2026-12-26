@@ -3,6 +3,7 @@ layout: ../layouts/MarkdownLayout.astro
 title: Rules
 description: "Rules for the Suffer Island Discord, Minecraft server and events."
 ---
+
 These rules apply everywhere: the Discord server, voice chats, the Minecraft server and our events. You must also follow [Discord's Terms of Service](https://discord.com/terms), which means you must be at least 13.
 
 ## Discord

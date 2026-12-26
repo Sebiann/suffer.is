@@ -4,8 +4,8 @@ import Layout from "../../layouts/Layout.astro";
 import PostDate from "../../components/PostDate.astro";
 
 export async function getStaticPaths() {
-    const posts = await getCollection("news");
-    return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  const posts = await getCollection("news");
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
@@ -13,20 +13,20 @@ const { Content } = await render(post);
 ---
 
 <Layout title={post.data.title} description={post.data.description}>
-    <article>
-        <h1>{post.data.title}</h1>
-        <PostDate date={post.data.date} />
-        <Content />
-        <a href="/news/">← All news</a>
-    </article>
+  <article>
+    <h1>{post.data.title}</h1>
+    <PostDate date={post.data.date} />
+    <Content />
+    <a href="/news/">← All news</a>
+  </article>
 </Layout>
 
 <style>
-    article {
-        max-width: 70ch;
-    }
-    h1 {
-        margin-bottom: 0.25rem;
-        line-height: 1.2;
-    }
+  article {
+    max-width: 70ch;
+  }
+  h1 {
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+  }
 </style>

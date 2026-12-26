@@ -1,81 +1,93 @@
 ---
 interface Props {
-    name: string;
-    username: string;
-    role: string;
-    color: string;
-    duties: { label: string; text: string }[];
-    aboutMe?: string;
-    image?: string;
+  name: string;
+  username: string;
+  role: string;
+  color: string;
+  duties: { label: string; text: string }[];
+  aboutMe?: string;
+  image?: string;
+  wide?: boolean;
 }
-const { name, username, role, color, duties, aboutMe, image } = Astro.props;
+const { name, username, role, color, duties, aboutMe, image, wide } =
+  Astro.props;
 ---
 
 <article style={`--role: ${color}`}>
-    <div class="info">
-        <h3>{name}</h3>
-        <p class="role">{role}</p>
-        {aboutMe && <p class="about">{aboutMe}</p>}
-        <ul>
-            {duties.map((duty) => (
-                <li>
-                    <strong>{duty.label}:</strong> {duty.text}
-                </li>
-            ))}
-        </ul>
-    </div>
-    <img class:list={{ posed: image }} src={image ?? `https://mc-heads.net/body/${username}/200`} alt="" loading="lazy" />
+  <div class="info">
+    <h3>{name}</h3>
+    <p class="role">{role}</p>
+    {aboutMe && <p class="about">{aboutMe}</p>}
+    <ul>
+      {duties.map((duty) => (
+        <li>
+          <strong>{duty.label}:</strong> {duty.text}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <img
+    class:list={{ posed: image, wide }}
+    src={image ?? `https://mc-heads.net/body/${username}/200`}
+    alt=""
+    loading="lazy"
+  />
 </article>
 
 <style>
-    article {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        height: 100%;
-        padding: 1.5rem 1.5rem 0;
-        overflow: hidden;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
+  article {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.5rem 1.5rem 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .info {
+    flex: 1;
+    padding-bottom: 1.5rem;
+  }
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+  .role {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.15rem 0.7rem;
+    border: 1px solid var(--role);
+    border-radius: 999px;
+    color: var(--role);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .about {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  img {
+    width: 110px;
+    height: 220px;
+    object-fit: cover;
+    object-position: top;
+    align-self: flex-end;
+  }
+  .posed {
+    width: clamp(110px, 35%, 170px);
+    object-fit: contain;
+    object-position: center;
+  }
+  @media (min-width: 1100px) {
+    .wide {
+      width: 230px;
     }
-    .info {
-        flex: 1;
-        padding-bottom: 1.5rem;
-    }
-    h3 {
-        margin: 0 0 0.5rem;
-        font-size: 1.4rem;
-        line-height: 1.2;
-    }
-    .role {
-        display: inline-block;
-        margin: 0 0 1rem;
-        padding: 0.15rem 0.7rem;
-        border: 1px solid var(--role);
-        border-radius: 999px;
-        color: var(--role);
-        font-size: 0.8rem;
-        font-weight: 700;
-    }
-    .about {
-        margin: 0 0 1rem;
-        color: var(--muted);
-    }
-    ul {
-        margin: 0;
-        padding-left: 1.1rem;
-    }
-    img {
-        width: 110px;
-        height: 220px;
-        object-fit: cover;
-        object-position: top;
-        align-self: flex-end;
-    }
-    .posed {
-        width: clamp(110px, 35%, 170px);
-        object-fit: contain;
-        object-position: center;
-    }
+  }
 </style>

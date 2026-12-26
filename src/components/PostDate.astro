@@ -1,15 +1,17 @@
 ---
 interface Props {
-    date: Date;
+  date: Date;
 }
 const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time>
+<time datetime={date.toISOString().slice(0, 10)}>
+  {date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
+</time>
 
 <style>
-    time {
-        color: var(--muted);
-        font-size: 0.9rem;
-    }
+  time {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
 </style>
