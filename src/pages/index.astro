@@ -1,7 +1,86 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { DISCORD_URL } from "../config";
+
+const games = [
+    { name: "Blood on the Clocktower", text: "Social deduction, lies and betrayal. Play or just watch." },
+    { name: "Survival games", text: "Minecraft survival series where staying alive is the whole game." },
+    { name: "Brand-new formats", text: "Life Series and Naked and Afraid style challenges, plus formats you won't find anywhere else." },
+];
 ---
 
 <Layout title="Home">
-    <h1>Test</h1>
+    <section class="hero">
+        <img src="/images/logo-200x200.webp" alt="" width="140" height="140" />
+        <h1>Suffer Island</h1>
+        <p>A community for games designed purely to make you su... HAVE FUN!</p>
+        <a class="button" href={DISCORD_URL}>
+            Join the Discord
+        </a>
+    </section>
+
+    <h2>What we play</h2>
+    <div class="games">
+        {games.map((game) => (
+            <article>
+                <h3>{game.name}</h3>
+                <p>{game.text}</p>
+            </article>
+        ))}
+    </div>
+
+    <h2>Why is it called that?</h2>
+    <p>Well, ʖᒷᓵᔑ⚍ᓭᒷ ╎ℸ̣’ᓭ designed ℸ̣𝙹 ᒲᔑꖌᒷ you suffer, ᓭ╎ꖎꖎǁ. ᔑリ↸ リ𝙹ℸ̣ ᔑℸ̣ ᔑꖎꖎ ʖᒷᓵᔑ⚍ᓭᒷ I ᒷリ⋮𝙹ǁ watching you suffer.</p>
+
+    <section class="join">
+        <h2>Want to help build it?</h2>
+        <p>We're looking for builders, developers, modellers and artists.</p>
+        <a href="/applications/">See the open roles</a>
+    </section>
 </Layout>
+
+<style>
+    .hero {
+        padding-block: 5rem;
+        text-align: center;
+    }
+    .hero img {
+        border-radius: 24px;
+    }
+    .hero h1 {
+        margin: 1rem 0 0;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        line-height: 1.1;
+    }
+    .hero p {
+        margin: 1rem 0 2rem;
+        color: var(--muted);
+        font-size: 1.25rem;
+    }
+    .games {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 1rem;
+    }
+    article {
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent);
+        border-radius: 12px;
+    }
+    h2 {
+        margin-top: 3rem;
+    }
+    h3 {
+        margin: 0 0 0.25rem;
+    }
+    article p {
+        margin: 0;
+        color: var(--muted);
+    }
+    .join {
+        margin-top: 4rem;
+        text-align: center;
+    }
+</style>
