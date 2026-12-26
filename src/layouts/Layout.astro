@@ -18,7 +18,17 @@ import Footer from "../components/Footer.astro";
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
         <meta name="generator" content={Astro.generator} />
         <meta name="description" content={description} />
-        <title>{title} | Suffer Island</title>
+        <meta property="og:site_name" content="Suffer Island" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+        <meta property="og:image" content={new URL("/images/logo.png", Astro.site)} />
+        <meta property="og:image:alt" content="Suffer Island logo" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@SufferIsland" />
+        <meta name="theme-color" content="#7fd1cc" />
+        <title>{title === "Suffer Island" ? title : `${title} | Suffer Island`}</title>
     </head>
     <body>
         <Header />
