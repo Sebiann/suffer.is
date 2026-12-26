@@ -1,0 +1,54 @@
+---
+import { DISCORD_URL } from "../config";
+
+const socials = [
+    { label: "Discord", href: DISCORD_URL },
+    { label: "X", href: "https://x.com/SufferIsland" },
+    { label: "Bluesky", href: "https://bsky.app/profile/suffer.is" },
+    { label: "Instagram", href: "https://www.instagram.com/suffer.is" },
+    { label: "YouTube", href: "https://www.youtube.com/@Suffer.Island" },
+    { label: "TikTok", href: "https://www.tiktok.com/@sufferisland" },
+];
+---
+
+<footer>
+    <div class="container bar">
+        <nav aria-label="Social Media">
+            {socials.map((social) => (
+                <a href={social.href}>{social.label}</a>
+            ))}
+        </nav>
+        <p>© {new Date().getFullYear()} Suffer Island</p>
+    </div>
+</footer>
+
+<style>
+    footer {
+        margin-top: 3rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+    .bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem 2rem;
+        padding-block: 1.5rem;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+    }
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+    a:hover {
+        color: var(--accent);
+    }
+    p {
+        margin: 0;
+    }
+</style>
