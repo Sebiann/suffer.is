@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import PostDate from "../../components/PostDate.astro";
+
+const posts = await getCollection("news");
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="News" description="News and updates from Suffer Island.">
+    <h1>News</h1>
+    {posts.map((post) => (
+        <article>
+            <h2>
+                <a href={`/news/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            <PostDate date={post.data.date} />
+            <p>{post.data.description}</p>
+        </article>
+    ))}
+</Layout>
+
+<style>
+    article {
+        margin-bottom: 1rem;
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+    h2 {
+        margin: 0;
+        font-size: 1.3rem;
+    }
+    p {
+        margin: 0.5rem 0 0;
+    }
+</style>
