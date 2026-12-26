@@ -6,8 +6,9 @@ interface Props {
     color: string;
     duties: { label: string; text: string }[];
     aboutMe?: string;
+    image?: string;
 }
-const { name, username, role, color, duties, aboutMe } = Astro.props;
+const { name, username, role, color, duties, aboutMe, image } = Astro.props;
 ---
 
 <article style={`--role: ${color}`}>
@@ -23,7 +24,7 @@ const { name, username, role, color, duties, aboutMe } = Astro.props;
             ))}
         </ul>
     </div>
-    <img src={`https://mc-heads.net/body/${username}/200`} alt="" loading="lazy" />
+    <img class:list={{ posed: image }} src={image ?? `https://mc-heads.net/body/${username}/200`} alt="" loading="lazy" />
 </article>
 
 <style>
@@ -71,5 +72,10 @@ const { name, username, role, color, duties, aboutMe } = Astro.props;
         object-fit: cover;
         object-position: top;
         align-self: flex-end;
+    }
+    .posed {
+        width: clamp(110px, 35%, 170px);
+        object-fit: contain;
+        object-position: center;
     }
 </style>

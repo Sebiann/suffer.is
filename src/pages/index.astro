@@ -10,8 +10,7 @@ const games = [
 ---
 
 <Layout title="Suffer Island">
-    <section class="hero">
-        <img src="/images/logo-200x200.webp" alt="" width="140" height="140" />
+    <section class="hero" slot="hero">
         <h1>Suffer Island</h1>
         <p>A community for games designed purely to make you su... HAVE FUN!</p>
         <a class="button" href={DISCORD_URL}>
@@ -41,20 +40,21 @@ const games = [
 
 <style>
     .hero {
-        padding-block: 5rem;
+        min-height: min(85vh, 850px);
+        padding: 3.5rem 1rem;
         text-align: center;
-    }
-    .hero img {
-        border-radius: 24px;
+        background:
+            linear-gradient(rgb(37 42 52 / 75%), rgb(37 42 52 / 55%) 35%, rgb(37 42 52 / 10%) 60%, var(--bg)),
+            url("/images/town.webp") center / cover;
     }
     .hero h1 {
-        margin: 1rem 0 0;
+        margin: 0;
         font-size: clamp(2.5rem, 8vw, 4.5rem);
         line-height: 1.1;
     }
     .hero p {
         margin: 1rem 0 2rem;
-        color: var(--muted);
+        color: var(--text);
         font-size: 1.25rem;
     }
     .games {
