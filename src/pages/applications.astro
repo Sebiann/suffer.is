@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { DISCORD_URL } from "../config";
+
+const STAFF_FORM_URL = "https://forms.gle/4sNXk279jced1zsZ9";
+
+const roles = [
+    { name: "Builders", text: "Build arenas, spawns and maps for our events." },
+    { name: "Developers", text: "Java and Minecraft plugin development." },
+    { name: "Blockbench modellers", text: "Custom models for items, mobs and props." },
+    { name: "Artists", text: "Skins, logos, thumbnails, banners and other art for the server and our socials." },
+];
+---
+
+<Layout title="Applications" description="Apply to join the Suffer Island team as a builder, developer, modeller or artist.">
+    <h1>Applications</h1>
+    <p>
+        <strong>Applications are open!</strong> Fill in the form to apply.
+    </p>
+    <a class="button" href={STAFF_FORM_URL}>
+        Apply now
+    </a>
+
+    <h2>Open roles</h2>
+    <div class="roles">
+        {roles.map((role) => (
+            <article>
+                <h3>{role.name}</h3>
+                <p>{role.text}</p>
+            </article>
+        ))}
+    </div>
+
+    <h2>How to apply</h2>
+    <ol>
+        <li>
+            Fill in the <a href={STAFF_FORM_URL}>application form</a>.
+        </li>
+        <li>
+            Join the <a href={DISCORD_URL}>Discord</a> so we can reach you.
+        </li>
+        <li>Staff will contact you on Discord.</li>
+    </ol>
+</Layout>
+
+<style>
+    .roles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+        gap: 1rem;
+    }
+    article {
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+    h3 {
+        margin: 0 0 0.25rem;
+    }
+    article p {
+        margin: 0;
+        color: var(--muted);
+    }
+</style>
