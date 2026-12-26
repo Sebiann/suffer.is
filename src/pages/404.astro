@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page not found">
+    <section>
+        <h1>404</h1>
+        <p>You wandered off the island. This page doesn't exist.</p>
+        <a class="button" href="/">
+            Back to safety
+        </a>
+    </section>
+</Layout>
+
+<style>
+    section {
+        padding-block: 6rem;
+        text-align: center;
+    }
+    h1 {
+        margin: 0;
+        font-size: 6rem;
+        line-height: 1;
+        color: var(--accent);
+    }
+    p {
+        margin: 1rem 0 2rem;
+        color: var(--muted);
+        font-size: 1.25rem;
+    }
+</style>
