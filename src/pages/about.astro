@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TeamCard from "../components/TeamCard.astro";
+import { DISCORD_URL } from "../config";
+
+const team = [
+    {
+        name: "Sebiann",
+        username: "Sebiann",
+        role: "CEO & Lead Developer",
+        color: "#c4a1ff",
+        duties: [
+            { label: "Runs", text: "server and website" },
+            { label: "Leads", text: "coding group" },
+            { label: "Delivers on schedule", text: "finalized code" },
+            { label: "Final say", text: "code and main branch" },
+        ],
+    },
+    {
+        name: "SirWheezington",
+        username: "SirWheezington",
+        role: "Creative Producer",
+        color: "#f5c563",
+        duties: [
+            { label: "Develops", text: "concepts for games, mechanics, and published content" },
+            { label: "Leads", text: "socials group" },
+            { label: "Delivers on schedule", text: "concepts and content" },
+            { label: "Final say", text: "concepts and media" },
+        ],
+    },
+    {
+        name: "Sabine",
+        username: "Sabineismename",
+        role: "Head Builder",
+        color: "#7fd1cc",
+        duties: [
+            { label: "Designs", text: "look of maps and scenes" },
+            { label: "Leads", text: "builders group" },
+            { label: "Delivers on schedule", text: "new maps and scenes" },
+            { label: "Final say", text: "design and builds" },
+        ],
+    },
+    {
+        name: "Cookie",
+        username: "Cookiedoughnut2",
+        role: "Social Media",
+        color: "#ff9d9d",
+        duties: [{ label: "Manages", text: "social media accounts" }],
+    },
+];
+---
+
+<Layout title="About">
+    <h1>About</h1>
+    <p>Suffer Island is a Discord community and Minecraft server for social deduction, survival challenges and brand-new game formats.</p>
+    <p>Our leads make all top-level scheduling and hiring decisions together.</p>
+
+    <h2>The Team</h2>
+    <div class="team">
+        {team.map((member) => (
+            <TeamCard {...member} />
+        ))}
+    </div>
+
+    <p>
+        Want to get involved? <a href={DISCORD_URL}>Join us on Discord</a>.
+    </p>
+</Layout>
+
+<style>
+    .team {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+</style>
